@@ -1,0 +1,20 @@
+import pandas as pd
+
+df = pd.read_csv(r"D:\hospital task\practice\marketing_campaign.csv", sep="\t")
+
+print(df.head())
+print(df.info())
+print(df.shape)
+print(df.isnull().sum())
+print(df.duplicated().sum())
+df.drop_duplicates(inplace=True)
+df.columns = df.columns.str.lower()
+df.columns = df.columns.str.replace(" ", "_")
+print(df.dtypes)
+df["dt_customer"] = pd.to_datetime(df["dt_customer"], dayfirst=True)
+print(df["dt_customer"].head())
+print(df["education"].unique())
+print(df["marital_status"].unique())
+print(df.describe())
+df.to_csv("cleaned_marketing_campaign.csv", index=False)
+df.isnull().sum()
